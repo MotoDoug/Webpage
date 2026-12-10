@@ -4,6 +4,42 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MotoDoug Designs | Adventure Motorcycle Accessories</title>
+  <meta name="description" content="MotoDoug Designs creates precision 3D-printed GPS mounts, tablet mounts, and custom accessories for adventure motorcycles. Designed and tested on the CFMoto Ibex 450.">
+  <meta name="author" content="MotoDoug">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.dougmcginnis.com/">
+  <meta name="theme-color" content="#0a3d4a">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%230a3d4a'/><text x='32' y='46' font-family='Arial Black,Arial,sans-serif' font-size='40' font-weight='900' fill='%2387CEEB' text-anchor='middle'>M</text></svg>">
+  <!-- Open Graph (Facebook, LinkedIn, etc.) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MotoDoug Designs">
+  <meta property="og:title" content="MotoDoug Designs | Adventure Motorcycle Accessories">
+  <meta property="og:description" content="Precision 3D-printed GPS mounts, tablet mounts, and custom accessories for adventure motorcycles. Designed and tested on the CFMoto Ibex 450.">
+  <meta property="og:url" content="https://www.dougmcginnis.com/">
+  <meta property="og:image" content="https://www.dougmcginnis.com/cfmoto450mt.jpg">
+  <meta property="og:image:alt" content="CFMoto Ibex 450 adventure motorcycle on the trail">
+  <meta property="og:locale" content="en_US">
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MotoDoug Designs | Adventure Motorcycle Accessories">
+  <meta name="twitter:description" content="Precision 3D-printed GPS mounts, tablet mounts, and custom accessories for adventure motorcycles.">
+  <meta name="twitter:image" content="https://www.dougmcginnis.com/cfmoto450mt.jpg">
+  <!-- Structured data for search engines -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "MotoDoug Designs",
+    "url": "https://www.dougmcginnis.com/",
+    "logo": "https://www.dougmcginnis.com/cfmoto450mt.jpg",
+    "description": "Precision 3D-printed GPS mounts, tablet mounts, and custom accessories for adventure motorcycles.",
+    "email": "motodoug@dougmcginnis.com",
+    "sameAs": [
+      "https://github.com/MotoDoug",
+      "https://share.garmin.com/Chabon"
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
@@ -98,6 +134,11 @@
       border: 2px solid #87CEEB;
       margin-left: 1rem;
     }
+    .section-cta {
+      text-align: center;
+      margin-top: 2.5rem;
+    }
+    .section-cta .btn-outline { margin-left: 1rem; }
     section {
       padding: 6rem 2rem;
       max-width: 1200px;
@@ -118,6 +159,12 @@
       align-items: center;
     }
     .about p { font-size: 1.1rem; margin-bottom: 1rem; }
+    .about-img {
+      width: 100%;
+      height: 350px;
+      object-fit: cover;
+      border-radius: 12px;
+    }
     .products {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -144,6 +191,23 @@
     }
     .card-content { padding: 1.5rem; }
     .card h3 { margin-bottom: 0.5rem; font-size: 1.4rem; }
+    .testimonial .card-content { text-align: center; }
+    .stars {
+      color: #87CEEB;
+      font-size: 1.2rem;
+      letter-spacing: 3px;
+      margin-bottom: 0.75rem;
+    }
+    .quote {
+      font-style: italic;
+      font-size: 1.05rem;
+      margin-bottom: 1rem;
+    }
+    .cite {
+      opacity: 0.75;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
     .adventures {
       background: #082a34;
       text-align: center;
@@ -156,18 +220,43 @@
       border-top: 2px solid #87CEEB;
     }
     footer a { color: #87CEEB; text-decoration: none; }
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .social-links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #0d2f38;
+      border: 1px solid #1a5a6b;
+      color: #87CEEB;
+      transition: transform 0.2s, border-color 0.2s, background 0.2s;
+    }
+    .social-links a:hover {
+      transform: translateY(-3px);
+      border-color: #87CEEB;
+      background: #1a5a6b;
+    }
+    .social-links svg { width: 22px; height: 22px; }
     @media (max-width: 768px) {
       .about { grid-template-columns: 1fr; }
       header { padding: 1rem; }
       nav a { margin-left: 1rem; font-size: 0.9rem; }
       .btn-outline { margin-left: 0; margin-top: 1rem; display: block; }
+      .section-cta .btn-outline { margin-left: 0; }
     }
   </style>
 </head>
 <body>
   <header>
     <div class="logo">MOTODOUG DESIGNS</div>
-    <nav>
+    <nav aria-label="Main navigation">
       <a href="#about">About</a>
       <a href="#mounts">Mounts</a>
       <a href="#designs">Designs</a>
@@ -181,7 +270,7 @@
       <h1>MotoDoug Designs</h1>
       <p>Precision 3D-printed accessories for adventure motorcycles.<br>Designed and tested on the CFMoto Ibex 450 (MT).</p>
       <a href="#designs" class="btn">Explore Designs</a>
-      <a href="https://share.garmin.com/Chabon" class="btn btn-outline" target="_blank">Follow My Rides (Garmin MapShare)</a>
+      <a href="https://share.garmin.com/Chabon" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Follow My Rides (Garmin MapShare)</a>
     </div>
   </section>
 
@@ -191,10 +280,9 @@
       <div>
         <p>MotoDoug Designs is born from the trail. Every mount, bracket, and accessory is designed, printed, and tested on real adventure bikes in real conditions.</p>
         <p>What started as a personal hobby of solving problems on my own rides has grown into a small shop creating functional, durable 3D-printed gear for riders who push their machines beyond the pavement.</p>
-        <p>Whether it’s a custom GPS mount, light bar, or tank accessory, every piece is made with the same care I put into my own CFMoto Ibex 450 (MT) setup.</p>
+        <p>Whether it&rsquo;s a custom GPS mount, light bar, or tank accessory, every piece is made with the same care I put into my own CFMoto Ibex 450 (MT) setup.</p>
       </div>
-      <div style="background: url('cfmoto450mt.jpg') center/cover; height: 350px; border-radius: 12px;">
-      </div>
+      <img class="about-img" src="cfmoto450mt.jpg" alt="CFMoto Ibex 450 adventure motorcycle equipped with MotoDoug 3D-printed mounts" loading="lazy">
     </div>
   </section>
 
@@ -202,19 +290,22 @@
     <h2>GPS Mounts & Tablet Mounts</h2>
     <div class="products">
       <div class="card">
-        <div class="card-img">📍</div>
+        <div class="card-img" aria-hidden="true">📍</div>
         <div class="card-content">
           <h3>GPS Mounts</h3>
           <p>Precision 3D-printed mounts for Garmin zūmo XT, Montana, and other adventure GPS units. Designed for vibration resistance and clean cable routing on the CFMoto Ibex 450 (MT).</p>
         </div>
       </div>
       <div class="card">
-        <div class="card-img">📱</div>
+        <div class="card-img" aria-hidden="true">📱</div>
         <div class="card-content">
           <h3>Tablet Mounts</h3>
           <p>Secure mounts for tablets (including Grit Adventure T71 and similar). AMPS-compatible options with adjustable positioning for trail navigation and media.</p>
         </div>
       </div>
+    </div>
+    <div class="section-cta">
+      <a href="mailto:motodoug@dougmcginnis.com?subject=Mount%20Inquiry" class="btn">Request a Mount</a>
     </div>
   </section>
 
@@ -222,36 +313,91 @@
     <h2>3D Printed Designs</h2>
     <div class="products">
       <div class="card">
-        <div class="card-img">🛠️</div>
+        <div class="card-img" aria-hidden="true">🛠️</div>
         <div class="card-content">
           <h3>Custom Accessories</h3>
           <p>From tank bags to tool holders — if you need it for the trail, we can design and print it.</p>
         </div>
       </div>
     </div>
+    <div class="section-cta">
+      <a href="mailto:motodoug@dougmcginnis.com?subject=Custom%20Design%20Request" class="btn">Start a Custom Design</a>
+    </div>
   </section>
 
   <section id="adventures" class="adventures">
     <h2>Tested on the Trail</h2>
-    <p>Every design is refined through real desert miles, rocky tracks, and long adventure days on the CFMoto Ibex 450 (MT). If it doesn’t survive a proper ride, it doesn’t ship.</p>
+    <p>Every design is refined through real desert miles, rocky tracks, and long adventure days on the CFMoto Ibex 450 (MT). If it doesn&rsquo;t survive a proper ride, it doesn&rsquo;t ship.</p>
     <p style="font-size: 1.4rem; color: #87CEEB; font-weight: 700;">Ride Hard. Print Strong.</p>
+  </section>
+
+  <!-- ============================================================
+       TESTIMONIALS — PLACEHOLDER CONTENT
+       The three quotes below are SAMPLE text for layout purposes.
+       Replace them with real customer feedback before promoting
+       the site, then delete this comment.
+       ============================================================ -->
+  <section id="testimonials">
+    <h2>What Riders Say</h2>
+    <div class="products">
+      <div class="card testimonial">
+        <div class="card-content">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="quote">&ldquo;The zūmo mount survived 1,000 miles of washboard roads without a single loose screw. Solid print quality and it fit perfect right out of the box.&rdquo;</p>
+          <p class="cite">— Mark R., CFMoto Ibex 450</p>
+        </div>
+      </div>
+      <div class="card testimonial">
+        <div class="card-content">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="quote">&ldquo;Ordered a custom tablet mount for my T71. Doug nailed the design on the first try and had it shipped within days. Great communication throughout.&rdquo;</p>
+          <p class="cite">— Sarah K., KTM 890 Adventure</p>
+        </div>
+      </div>
+      <div class="card testimonial">
+        <div class="card-content">
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <p class="quote">&ldquo;Third part I&rsquo;ve bought from MotoDoug. The tool tube is bombproof and the fit on my 450MT is OEM-level. You can tell these are designed by someone who actually rides.&rdquo;</p>
+          <p class="cite">— Jason T., CFMoto 450MT</p>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section id="contact">
     <h2>Get in Touch</h2>
     <div style="text-align: center; max-width: 600px; margin: 0 auto;">
-      <p style="margin-bottom: 2rem; font-size: 1.15rem;">Interested in a custom design or want to see current products? Reach out — I’d love to hear from fellow riders.</p>
+      <p style="margin-bottom: 2rem; font-size: 1.15rem;">Interested in a custom design or want to see current products? Reach out — I&rsquo;d love to hear from fellow riders.</p>
       <a href="mailto:motodoug@dougmcginnis.com" class="btn">Email MotoDoug</a>
+      <a href="mailto:motodoug@dougmcginnis.com?subject=Quote%20Request" class="btn btn-outline">Request a Quote</a>
       <p style="margin-top: 2rem; opacity: 0.7;">dougmcginnis.com</p>
     </div>
   </section>
 
   <footer>
+    <div class="social-links" aria-label="Social media links">
+      <!-- GitHub (active) -->
+      <a href="https://github.com/MotoDoug" target="_blank" rel="noopener noreferrer" aria-label="MotoDoug on GitHub" title="GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.12 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
+      </a>
+      <!-- ============================================================
+           SOCIAL TEMPLATES — UNCOMMENT AND FILL IN YOUR HANDLES
+      <a href="https://instagram.com/YOUR_HANDLE" target="_blank" rel="noopener noreferrer" aria-label="MotoDoug on Instagram" title="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a href="https://facebook.com/YOUR_PAGE" target="_blank" rel="noopener noreferrer" aria-label="MotoDoug on Facebook" title="Facebook">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>
+      </a>
+      <a href="https://youtube.com/@YOUR_CHANNEL" target="_blank" rel="noopener noreferrer" aria-label="MotoDoug on YouTube" title="YouTube">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg>
+      </a>
+           ============================================================ -->
+    </div>
     <p>&copy; 2026 MotoDoug Designs. Built for the trail.</p>
-    <p style="margin-top: 0.5rem;"><a href="https://github.com" target="_blank">GitHub Pages</a></p>
+    <p style="margin-top: 0.5rem;"><a href="https://github.com/MotoDoug" target="_blank" rel="noopener noreferrer">GitHub</a></p>
     <p style="margin-top: 1rem;">
       <a href="https://hits.sh/dougmcginnis.com/" target="_blank" rel="noopener">
-        <img alt="Hits" src="https://hits.sh/dougmcginnis.com.svg?style=flat&label=Visitors&color=87CEEB&labelColor=0a3d4a" />
+        <img alt="Visitor count" src="https://hits.sh/dougmcginnis.com.svg?style=flat&label=Visitors&color=87CEEB&labelColor=0a3d4a" />
       </a>
     </p>
   </footer>
