@@ -189,6 +189,29 @@
       background: linear-gradient(45deg, #87CEEB, #5dade2);
     }
     video.card-img { object-fit: cover; }
+    .card-media { position: relative; }
+    .video-toggle {
+      position: absolute;
+      right: 0.5rem;
+      bottom: 0.5rem;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border-radius: 50%;
+      border: 1px solid #1a5a6b;
+      background: rgba(6, 30, 38, 0.8);
+      color: #87CEEB;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .video-toggle:hover { background: rgba(26, 90, 107, 0.95); transform: scale(1.08); }
+    .video-toggle svg { width: 15px; height: 15px; }
+    .video-toggle .icon-play { display: none; }
+    .video-toggle.is-paused .icon-play { display: block; }
+    .video-toggle.is-paused .icon-pause { display: none; }
     .card-content { padding: 1.5rem; }
     .card h3 { margin-bottom: 0.5rem; font-size: 1.4rem; }
     .testimonial .card-content { text-align: center; }
@@ -329,7 +352,13 @@
     <h2>3D Printed Designs</h2>
     <div class="products">
       <div class="card">
-        <video class="card-img" src="p1s-timelapse.mp4" poster="custom-accessories.jpg" aria-label="Time-lapse video of a Bambu Lab P1S 3D printer printing a custom part" autoplay muted loop playsinline preload="metadata"></video>
+        <div class="card-media">
+          <video class="card-img" id="p1s-video" src="p1s-timelapse-slow.mp4" poster="custom-accessories.jpg" aria-label="Slow-motion time-lapse video of a Bambu Lab P1S 3D printer printing a custom part" autoplay muted loop playsinline preload="metadata"></video>
+          <button class="video-toggle" id="p1s-toggle" type="button" aria-label="Pause video" aria-pressed="true">
+            <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+            <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 4.5v15l12-7.5z"/></svg>
+          </button>
+        </div>
         <div class="card-content">
           <h3>Custom Accessories</h3>
           <p>From tank bags to tool holders — if you need it for the trail, we can design and print it.</p>
@@ -418,5 +447,39 @@
       </a>
     </p>
   </footer>
+  <script>
+    (function () {
+      var video = document.getElementById('p1s-video');
+      var toggle = document.getElementById('p1s-toggle');
+      if (!video || !toggle) return;
+
+      function sync() {
+        var paused = video.paused;
+        toggle.classList.toggle('is-paused', paused);
+        toggle.setAttribute('aria-label', paused ? 'Play video' : 'Pause video');
+        toggle.setAttribute('aria-pressed', String(!paused));
+      }
+
+      function playPause() {
+        if (video.paused) {
+          var p = video.play();
+          if (p && p.catch) { p.catch(function () {}); }
+        } else {
+          video.pause();
+        }
+      }
+
+      toggle.addEventListener('click', function (e) { e.stopPropagation(); playPause(); });
+      video.addEventListener('click', playPause);
+      video.addEventListener('play', sync);
+      video.addEventListener('pause', sync);
+
+      // Respect reduced-motion preferences: start paused.
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        video.pause();
+      }
+      sync();
+    })();
+  </script>
 </body>
 </html>
