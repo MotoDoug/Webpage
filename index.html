@@ -245,8 +245,24 @@
     .social-links svg { width: 22px; height: 22px; }
     @media (max-width: 768px) {
       .about { grid-template-columns: 1fr; }
-      header { padding: 1rem; }
-      nav a { margin-left: 1rem; font-size: 0.9rem; }
+      header {
+        padding: 0.6rem 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+        row-gap: 0.35rem;
+      }
+      .logo { font-size: 1.5rem; letter-spacing: 1px; }
+      nav { display: flex; flex-wrap: wrap; justify-content: center; }
+      nav a { margin-left: 0; padding: 0 0.55rem; font-size: 0.85rem; }
+      .hero {
+        height: auto;
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding-top: 7.5rem;
+      }
+      .hero h1 { font-size: clamp(2.75rem, 11vw, 4rem); letter-spacing: 2px; }
+      .hero p { font-size: 1.1rem; }
+      h2 { font-size: 2.5rem; }
       .btn-outline { margin-left: 0; margin-top: 1rem; display: block; }
       .section-cta .btn-outline { margin-left: 0; }
     }
@@ -312,7 +328,7 @@
     <h2>3D Printed Designs</h2>
     <div class="products">
       <div class="card">
-        <img class="card-img" src="custom-accessories.jpg" alt="3D printer creating a custom accessory" loading="lazy">
+        <img class="card-img" src="custom-accessories.jpg" alt="Bambu Lab P1S 3D printer printing a custom part on the build plate" loading="lazy">
         <div class="card-content">
           <h3>Custom Accessories</h3>
           <p>From tank bags to tool holders — if you need it for the trail, we can design and print it.</p>
@@ -394,7 +410,7 @@
     </div>
     <p>&copy; 2026 MotoDoug Designs. Built for the trail.</p>
     <p style="margin-top: 0.5rem;"><a href="https://github.com/MotoDoug" target="_blank" rel="noopener noreferrer">GitHub</a></p>
-    <p style="margin-top: 0.5rem; font-size: 0.8rem; opacity: 0.6;">3D printer photo: <a href="https://commons.wikimedia.org/w/index.php?curid=82757472" target="_blank" rel="noopener noreferrer">John Abella</a> / <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a></p>
+    <p style="margin-top: 0.5rem; font-size: 0.8rem; opacity: 0.6;">Bambu Lab P1S printing: <a href="https://commons.wikimedia.org/wiki/File:3D_Print_Timelapse_BambuLab_P1S.webm" target="_blank" rel="noopener noreferrer">MDXDave</a> / <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></p>
     <p style="margin-top: 1rem;">
       <a href="https://hits.sh/dougmcginnis.com/" target="_blank" rel="noopener">
         <img alt="Visitor count" src="https://hits.sh/dougmcginnis.com.svg?style=flat&label=Visitors&color=87CEEB&labelColor=0a3d4a" />
