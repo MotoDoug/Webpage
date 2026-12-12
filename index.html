@@ -31,7 +31,7 @@
     "@type": "Organization",
     "name": "MotoDoug Designs",
     "url": "https://www.dougmcginnis.com/",
-    "logo": "https://www.dougmcginnis.com/cfmoto450mt.jpg",
+    "logo": "https://www.dougmcginnis.com/logo.svg",
     "description": "Precision 3D-printed GPS mounts, tablet mounts, and custom accessories for adventure motorcycles.",
     "email": "motodoug@dougmcginnis.com",
     "sameAs": [
@@ -45,12 +45,39 @@
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
+    html {
+      color-scheme: dark;
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
     body {
       font-family: 'Montserrat', sans-serif;
       background: #0a3d4a;
       color: #f0f0f0;
       line-height: 1.6;
     }
+    a, button {
+      -webkit-tap-highlight-color: rgba(135,206,235,0.25);
+      touch-action: manipulation;
+    }
+    :focus-visible {
+      outline: 3px solid #87CEEB;
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+    .skip-link {
+      position: absolute;
+      left: 1rem;
+      top: -4rem;
+      z-index: 2000;
+      background: #87CEEB;
+      color: #0a3d4a;
+      padding: 0.8rem 1.4rem;
+      border-radius: 0 0 8px 8px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .skip-link:focus { top: 0; }
     header {
       position: fixed;
       top: 0;
@@ -59,6 +86,9 @@
       backdrop-filter: blur(10px);
       z-index: 1000;
       padding: 1rem 2rem;
+      padding-left: max(2rem, env(safe-area-inset-left));
+      padding-right: max(2rem, env(safe-area-inset-right));
+      padding-top: max(1rem, env(safe-area-inset-top));
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -108,6 +138,7 @@
       letter-spacing: 4px;
       margin-bottom: 1rem;
       text-shadow: 0 4px 20px rgba(0,0,0,0.8);
+      text-wrap: balance;
     }
     .hero p {
       font-size: 1.3rem;
@@ -144,6 +175,8 @@
       max-width: 1200px;
       margin: 0 auto;
     }
+    section[id] { scroll-margin-top: 6rem; }
+    main { scroll-margin-top: 6rem; outline: none; }
     h2 {
       font-family: 'Bebas Neue', sans-serif;
       font-size: 3.5rem;
@@ -242,7 +275,8 @@
       padding: 3rem 1rem;
       border-top: 2px solid #87CEEB;
     }
-    footer a { color: #87CEEB; text-decoration: none; }
+    footer a { color: #87CEEB; text-decoration: none; transition: color 0.2s, text-decoration-color 0.2s; }
+    footer a:hover, footer a:focus-visible { color: #d9f1fb; text-decoration: underline; }
     .social-links {
       display: flex;
       justify-content: center;
@@ -267,14 +301,28 @@
       background: #1a5a6b;
     }
     .social-links svg { width: 22px; height: 22px; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .btn:hover, .card:hover, .social-links a:hover, .video-toggle:hover { transform: none; }
+    }
     @media (max-width: 768px) {
       .about { grid-template-columns: 1fr; }
       header {
         padding: 0.6rem 1rem;
+        padding-left: max(1rem, env(safe-area-inset-left));
+        padding-right: max(1rem, env(safe-area-inset-right));
+        padding-top: max(0.6rem, env(safe-area-inset-top));
         flex-wrap: wrap;
         justify-content: center;
         row-gap: 0.35rem;
       }
+      section[id] { scroll-margin-top: 8.5rem; }
       .logo { font-size: 1.5rem; letter-spacing: 1px; }
       nav { display: flex; flex-wrap: wrap; justify-content: center; }
       nav a { margin-left: 0; padding: 0 0.55rem; font-size: 0.85rem; }
@@ -293,8 +341,9 @@
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to main content</a>
   <header>
-    <div class="logo">MOTODOUG DESIGNS</div>
+    <div class="logo" translate="no">MOTODOUG DESIGNS</div>
     <nav aria-label="Main navigation">
       <a href="#about">About</a>
       <a href="#mounts">Mounts</a>
@@ -304,6 +353,7 @@
     </nav>
   </header>
 
+  <main id="main" tabindex="-1">
   <section class="hero">
     <div class="hero-content">
       <h1>MotoDoug Designs</h1>
@@ -321,7 +371,7 @@
         <p>What started as a personal hobby of solving problems on my own rides has grown into a small shop creating functional, durable 3D-printed gear for riders who push their machines beyond the pavement.</p>
         <p>Whether it&rsquo;s a custom GPS mount, light bar, or tank accessory, every piece is made with the same care I put into my own CFMoto Ibex 450 (MT) setup.</p>
       </div>
-      <img class="about-img" src="cfmoto450mt.jpg" alt="CFMoto Ibex 450 adventure motorcycle equipped with MotoDoug 3D-printed mounts" loading="lazy">
+      <img class="about-img" src="cfmoto450mt.jpg" width="679" height="452" alt="CFMoto Ibex 450 adventure motorcycle equipped with MotoDoug 3D-printed mounts" loading="lazy">
     </div>
   </section>
 
@@ -329,14 +379,14 @@
     <h2>GPS Mounts & Tablet Mounts</h2>
     <div class="products">
       <div class="card">
-        <img class="card-img" src="amps-mount-cfmoto-450mt.jpg" alt="3D CAD model of the AMPS GPS mount with antishake for CFMoto 450 MT" loading="lazy">
+        <img class="card-img" src="amps-mount-cfmoto-450mt.jpg" width="2062" height="1160" alt="3D CAD model of the AMPS GPS mount with antishake for CFMoto 450 MT" loading="lazy">
         <div class="card-content">
           <h3>AMPS Mount CFMoto 450 MT</h3>
           <p>Precision 3D-printed mounts for Garmin zūmo XT, Montana, and other adventure GPS units. Designed for vibration resistance and clean cable routing on the CFMoto Ibex 450 (MT).</p>
         </div>
       </div>
       <div class="card">
-        <img class="card-img" src="grit-tab-clamshell.jpg" alt="3D CAD model of the Grit Adventure T71 tablet clamshell mount" loading="lazy">
+        <img class="card-img" src="grit-tab-clamshell.jpg" width="1528" height="860" alt="3D CAD model of the Grit Adventure T71 tablet clamshell mount" loading="lazy">
         <div class="card-content">
           <h3>Grit Adv Tab Clamshell</h3>
           <p>Secure mounts for tablets (including Grit Adventure T71 and similar). AMPS-compatible options with adjustable positioning for trail navigation and media.</p>
@@ -387,21 +437,21 @@
     <div class="products">
       <div class="card testimonial">
         <div class="card-content">
-          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
           <p class="quote">&ldquo;The zūmo mount survived 1,000 miles of washboard roads without a single loose screw. Solid print quality and it fit perfect right out of the box.&rdquo;</p>
           <p class="cite">— Mark R., CFMoto Ibex 450</p>
         </div>
       </div>
       <div class="card testimonial">
         <div class="card-content">
-          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
           <p class="quote">&ldquo;Ordered a custom tablet mount for my T71. Doug nailed the design on the first try and had it shipped within days. Great communication throughout.&rdquo;</p>
           <p class="cite">— Sarah K., KTM 890 Adventure</p>
         </div>
       </div>
       <div class="card testimonial">
         <div class="card-content">
-          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <div class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</div>
           <p class="quote">&ldquo;Third part I&rsquo;ve bought from MotoDoug. The tool tube is bombproof and the fit on my 450MT is OEM-level. You can tell these are designed by someone who actually rides.&rdquo;</p>
           <p class="cite">— Jason T., CFMoto 450MT</p>
         </div>
@@ -418,6 +468,7 @@
       <p style="margin-top: 2rem; opacity: 0.7;">dougmcginnis.com</p>
     </div>
   </section>
+  </main>
 
   <footer>
     <div class="social-links" aria-label="Social media links">
